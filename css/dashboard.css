@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+:root {
+  --marron: #5E4630;       /* Marrón Corteza */
+  --beige: #E7DCC8;        /* Beige Pergamino */
+  --verde: #1F3D2B;        /* Verde Oscuro Jurídico */
+  --bronce: #A47C48;       /* Bronce */
+
+  --glass-bg: rgba(231, 220, 200, 0.1);
+  --glass-border: rgba(164, 124, 72, 0.6);
+  --shadow-strong: 0 25px 45px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 12px rgba(164, 124, 72, 0.6);
+}
+body.dashboard {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--beige);
+  background: url('../images/dh.png') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+  z-index: 0;
+}
+
+body.dashboard::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(31,61,43,0.45), rgba(164,124,72,0.3));
+  background-size: 200% 200%;
+  animation: gradientMove 15s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes gradientMove {
+  0% { background-position: left top; }
+  100% { background-position: right bottom; }
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px auto;
+  max-width: 1000px;
+  font-weight: 500;
+  color: var(--beige);
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-strong);
+  padding: 20px;
+}
+.card h2 {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--beige);
+}
+.card p {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--beige);
+}
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--bronce);
+  color: var(--beige);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-glow);
+}
+.btn:hover {
+  background: var(--marron);
+  transform: translateY(-2px);
+}
+
+/* Botón glowing especial */
+.btn-glow {
+  padding: 12px;
+  background: var(--bronce);
+  color: var(--beige);
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(164, 124, 72, 0.8);
+  transition: all 0.3s ease;
+}
+.btn-glow:hover {
+  background: var(--marron);
+  transform: translateY(-2px);
+}
+.fade-in { animation: fadeIn 0.9s ease forwards; opacity: 0; }
+.fade-in-top { animation: fadeInTop 0.9s ease forwards; opacity: 0; }
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInTop {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fa-gavel, .fa-scale-balanced, .fa-users { color: var(--bronce); }
+
+.fa-gavel {
+  animation: swing 2s ease-in-out infinite;
+}
+@keyframes swing {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-18deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(18deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.fa-scale-balanced {
+  animation: balance 3s ease-in-out infinite;
+}
+@keyframes balance {
+  0% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+  100% { transform: rotate(-4deg); }
+}
+form.glass.buscador {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 18px;
+  margin: 0 auto 28px;
+  max-width: 1000px;
+}
+
+form.glass.buscador input[type="text"] {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--verde);
+  color: var(--beige);
+  font-size: 14px;
+  outline: none;
+  width: 240px;
+  box-shadow: 0 0 14px rgba(164, 124, 72, 0.65);
+}
+form.glass.buscador input::placeholder { color: rgba(231, 220, 200, 0.8); }
+
+form.glass.buscador select {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--marron);
+  color: var(--beige);
+  font-size: 14px;
+  outline: none;
+  box-shadow: 0 0 14px rgba(164, 124, 72, 0.65);
+}
+
+form.glass.buscador button {
+  padding: 10px 20px;
+  background: var(--bronce);
+  color: var(--beige);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(164, 124, 72, 0.85);
+  transition: all 0.25s ease;
+}
+form.glass.buscador button:hover {
+  background: var(--marron);
+  transform: translateY(-2px);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 14px;
+  padding: 14px 18px;
+  margin: 0 auto 18px;
+  max-width: 1000px;
+}
+.stats p {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(231, 220, 200, 0.08);
+  border: 1px solid rgba(164, 124, 72, 0.4);
+  box-shadow: 0 0 8px rgba(164, 124, 72, 0.35);
+  color: var(--beige);
+  text-align: center;
+  font-weight: 500;
+}
+/* Contenedor general del wizard */
+.form-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 20px rgba(164, 124, 72, 0.3);
+  padding: 30px;
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Título del formulario */
+.form-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--beige);
+  margin-bottom: 10px;
+}
+
+/* Etiquetas */
+.form-glass label {
+  font-weight: 500;
+  color: var(--beige);
+}
+
+/* Inputs, selects y textarea */
+.form-glass input,
+.form-glass textarea,
+.form-glass select {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--verde);
+  color: var(--beige);
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(164, 124, 72, 0.5);
+  outline: none;
+  resize: vertical;
+}
+.form-glass input::placeholder,
+.form-glass textarea::placeholder {
+  color: rgba(231, 220, 200, 0.8);
+}
+
+/* Wizard pasos */
+.wizard-step {
+  display: none;
+}
+.wizard-step.active {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Navegación entre pasos */
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .form-glass {
+    padding: 20px;
+    width: 90%;
+  }
+}
+.form-evidencia {
+  background: rgba(231, 220, 200, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid rgba(164, 124, 72, 0.4);
+  box-shadow: 0 0 18px rgba(164, 124, 72, 0.3);
+  padding: 28px;
+  max-width: 500px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.form-evidencia h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--beige);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.form-evidencia label {
+  font-weight: 500;
+  color: var(--beige);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-evidencia input[type="text"],
+.form-evidencia textarea,
+.form-evidencia input[type="file"] {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--verde);
+  color: var(--beige);
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(164, 124, 72, 0.4);
+  outline: none;
+}
+
+.form-evidencia textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-evidencia input::file-selector-button {
+  background: var(--bronce);
+  color: var(--beige);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(164, 124, 72, 0.5);
+}
+
+.form-evidencia button {
+  padding: 10px 20px;
+  background: var(--bronce);
+  color: var(--beige);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(164, 124, 72, 0.6);
+  transition: all 0.3s ease;
+}
+.form-evidencia button:hover {
+  background: var(--marron);
+  transform: translateY(-2px);
+}

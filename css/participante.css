@@ -1,0 +1,40 @@
+.tabla-participantes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.fila-participante {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--beige);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.fila-participante i {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.fila-participante strong {
+  flex-grow: 1;
+}
+
+.fila-participante .rol {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Espaciado para el botón */
+.card .btn-glow {
+  margin-top: 20px;
+  align-self: flex-start;
+}

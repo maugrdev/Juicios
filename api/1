@@ -1,0 +1,166 @@
+<?php
+// api/get_stage.php
+header('Content-Type: application/json; charset=utf-8');
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
+
+// Iniciar sesión primero
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Incluir conexión
+@include(__DIR__ . '/../conexion.php');
+
+if (!isset($conexion)) {
+    http_response_code(500);
+    echo json_encode(['error' => 'No se pudo conectar a la base de datos']);
+    exit();
+}
+
+$case_id = intval($_GET['case_id'] ?? 0);
+$order   = intval($_GET['order'] ?? 1);
+
+if ($case_id <= 0) {
+    http_response_code(400);
+    echo json_encode(['error' => 'case_id inválido']);
+    exit();
+}
+
+// Obtener la etapa por juicio_id y orden
+$stmt = $conexion->prepare("SELECT id, juicio_id, tipo, titulo, descripcion 
+                            FROM etapas_juicio 
+                            WHERE juicio_id = ? AND orden = ? 
+                            LIMIT 1");
+if (!$stmt) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error de preparación de consulta']);
+    exit();
+}
+
+$stmt->bind_param('ii', $case_id, $order);
+if (!$stmt->execute()) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error en ejecución de consulta']);
+    $stmt->close();
+    exit();
+}
+
+$res   = $stmt->get_result();
+$etapa = $res->fetch_assoc();
+$stmt->close();
+
+if (!$etapa) {
+    http_response_code(404);
+    echo json_encode(['error' => 'Etapa no encontrada o fin del caso']);
+    exit();
+}
+
+// Intentar obtener un dilema asociado a esta etapa
+$stmtD = $conexion->prepare("SELECT id, titulo, descripcion 
+                             FROM dilemas 
+                             WHERE etapa_id = ? 
+                             LIMIT 1");
+if (!$stmtD) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error de preparación de consulta de dilemas']);
+    exit();
+}
+
+$stmtD->bind_param('i', $etapa['id']);
+if (!$stmtD->execute()) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error en ejecución de consulta de dilemas']);
+    $stmtD->close();
+    exit();
+}
+
+$resD   = $stmtD->get_result();
+$dilema = $resD->fetch_assoc();
+$stmtD->close();
+
+// Si no hay dilema, devolver opciones de ejemplo
+if (!$dilema) {
+    $sampleOptions = [
+        ['id' => 0, 'texto' => 'Opción de ejemplo 1', 'sample' => true, 'points' => 5,  'justificacion' => 'Justificación 1.'],
+        ['id' => 0, 'texto' => 'Opción de ejemplo 2', 'sample' => true, 'points' => 8,  'justificacion' => 'Justificación 2.'],
+        ['id' => 0, 'texto' => 'Opción de ejemplo 3', 'sample' => true, 'points' => 10, 'justificacion' => 'Justificación 3.']
+    ];
+    $response = [
+        'stage' => [
+            'id'        => intval($etapa['id']),
+            'juicio_id' => intval($etapa['juicio_id']),
+            'titulo'    => $etapa['titulo'],
+            'descripcion' => $etapa['descripcion'] ?? ''
+        ],
+        'options' => $sampleOptions,
+        'sample'  => true
+    ];
+    echo json_encode($response, JSON_UNESCAPED_UNICODE);
+    exit();
+}
+
+// Obtener opciones del dilema
+$stmtO = $conexion->prepare("SELECT id, texto, roles_allowed 
+                             FROM opciones 
+                             WHERE dilema_id = ? 
+                             ORDER BY id ASC");
+if (!$stmtO) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error de preparación de consulta de opciones']);
+    exit();
+}
+
+$stmtO->bind_param('i', $dilema['id']);
+if (!$stmtO->execute()) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Error en ejecución de consulta de opciones']);
+    $stmtO->close();
+    exit();
+}
+
+$resO        = $stmtO->get_result();
+$options     = [];
+$sessionRole = $_SESSION['rol'] ?? null;
+
+while ($o = $resO->fetch_assoc()) {
+    $rolesAllowed = trim($o['roles_allowed'] ?? '');
+    $allowed      = true;
+    if ($rolesAllowed !== '') {
+        $allowedArr = array_map('trim', explode(',', $rolesAllowed));
+        $allowed    = $sessionRole ? in_array($sessionRole, $allowedArr) : false;
+    }
+    $options[] = [
+        'id'            => intval($o['id']),
+        'text'          => $o['texto'],
+        'texto'         => $o['texto'],
+        'roles_allowed' => $rolesAllowed,
+        'allowed'       => $allowed
+    ];
+}
+$stmtO->close();
+
+if (count($options) === 0) {
+    http_response_code(404);
+    echo json_encode(['error' => 'Sin opciones para el dilema']);
+    exit();
+}
+
+// Respuesta final
+$response = [
+    'stage' => [
+        'id'        => intval($etapa['id']),
+        'juicio_id' => intval($etapa['juicio_id']),
+        'titulo'    => $etapa['titulo'],
+        'descripcion' => $etapa['descripcion'] ?? $dilema['descripcion'] ?? ''
+    ],
+    'dilemma' => [
+        'id'          => intval($dilema['id']),
+        'titulo'      => $dilema['titulo'],
+        'descripcion' => $dilema['descripcion']
+    ],
+    'options' => $options
+];
+
+echo json_encode($response, JSON_UNESCAPED_UNICODE);
+exit();

@@ -1,0 +1,76 @@
+.form-evidencia {
+  background: rgba(231, 220, 200, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid var(--bronce);
+  box-shadow: 0 0 18px var(--bronce);
+  padding: 28px;
+  max-width: 500px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.form-evidencia h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--beige);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.form-evidencia label {
+  font-weight: 500;
+  color: var(--beige);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-evidencia input[type="text"],
+.form-evidencia textarea,
+.form-evidencia input[type="file"] {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--verde);
+  color: var(--beige);
+  font-size: 14px;
+  box-shadow: 0 0 10px var(--bronce);
+  outline: none;
+}
+
+.form-evidencia textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-evidencia input::file-selector-button {
+  background: var(--bronce);
+  color: var(--beige);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--bronce);
+}
+
+.form-evidencia button {
+  padding: 10px 20px;
+  background: var(--bronce);
+  color: var(--beige);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--bronce);
+  transition: all 0.3s ease;
+}
+.form-evidencia button:hover {
+  background: var(--marron);
+  transform: translateY(-2px);
+}
